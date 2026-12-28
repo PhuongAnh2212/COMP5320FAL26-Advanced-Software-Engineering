@@ -1,0 +1,108 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[left=1.15cm,right=1.15cm,top=0.95cm,bottom=1.1cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={Ocean Park Resident Digital Twin: Project Proposal}}
+\definecolor{soft}{gray}{0.40}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\pagestyle{empty}
+\newcommand{\lab}[1]{{\fontsize{7.5}{9}\selectfont\bfseries #1}}
+\newcommand{\rowtext}{\fontsize{8}{9.6}\selectfont}
+% \entry{number}{item}{part}{target}; \mainentry is the highlighted row
+\newcommand{\entry}[4]{\leavevmode\color{soft}#1 & \leavevmode\color{soft}#2 & \leavevmode\color{soft}#3 & \leavevmode\color{soft}#4 \\[6pt]}
+\newcommand{\mainentry}[4]{\bfseries #1 & \bfseries #2 & \bfseries #3 & \bfseries #4 \\[6pt]}
+\newcommand{\groupline}{\specialrule{0.4pt}{1pt}{7pt}}
+
+\begin{document}
+
+% top line
+\makebox[\linewidth]{\lab{PROPOSAL}\hfill\lab{COMP5320FAL26 ADVANCED SOFTWARE ENGINEERING}\hfill\lab{S.CECS, MSCS}\hfill}
+
+\vspace{0.7cm}
+\begin{center}
+  {\fontsize{66}{66}\selectfont\textls[-45]{OCEAN PARK}}\raisebox{37pt}{\fontsize{14}{14}\selectfont\,1}\\[9pt]
+  {\fontsize{14}{17}\selectfont Resident digital twin}
+\end{center}
+\vspace{0.35cm}
+
+% image and index
+\begin{minipage}[t]{9.3cm}
+  \vspace{0pt}
+  \includegraphics[width=\linewidth]{figures/concept.pdf}\\[4pt]
+  {\fontsize{7.5}{9}\selectfont\color{soft} Concept only. The layout, kitchen and post count are examples.}
+
+  \vspace{0.5cm}
+  \lab{PROBLEM}\\[4pt]
+  {\rowtext\raggedright Many Ocean Park food sellers are online only, with no shop to walk into. Reviews are scattered across social posts, mostly in Vietnamese. We collect them, organise them and place them on a 3D map.\par}
+
+  \vspace{0.5cm}
+  \lab{TEAM}\\[5pt]
+  {\rowtext
+  \begin{tabular}{@{}p{0.6cm}p{4.4cm}p{0.6cm}p{3.6cm}@{}}
+    01 & Pham Doan Phuong Anh & 04 & Nguyen Quoc Linh \\
+    02 & Arman Bakhytuly Akhylbekov & 05 & Phung Hai Dang \\
+    03 & Nguyen Hoang Long & & \\
+  \end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{8.85cm}
+  \vspace{0pt}
+  \rowtext\raggedright
+  \begin{tabular}{@{}p{0.95cm}>{\raggedright\arraybackslash}p{4.95cm}p{1.75cm}>{\raggedleft\arraybackslash}p{1.2cm}@{}}
+    \lab{N\textsuperscript{o}} & \lab{FEATURES} & \lab{PART} & \\
+    \groupline
+    \mainentry{001}{Find online-only food sellers}{DIRECTORY}{}
+    \entry{002}{Explore food and fun by building}{3D MAP}{}
+    \entry{003}{Read scattered reviews as one summary}{REVIEWS}{}
+    \entry{004}{See hottest, popular, most talked about}{RANKING}{}
+    \entry{005}{Get suggestions that fit your taste}{FOR YOU}{}
+    \entry{006}{Search Vietnamese without accents}{SEARCH}{}
+    \entry{007}{Filter by dish, price, distance, delivery}{SEARCH}{}
+    \entry{008}{Save, rate or correct a listing}{FEEDBACK}{}
+    \entry{009}{Sellers claim and update their page}{SELLERS}{}
+    \groupline
+    \lab{N\textsuperscript{o}} & \lab{TECHNICAL REQUIREMENTS} & \lab{PART} & \lab{TARGET} \\[6pt]
+    \entry{010}{Collect Threads posts through its API}{CRAWLER}{Daily}
+    \entry{011}{Extract seller, dish, price and opinion}{AI}{80\% F1}
+    \entry{012}{Merge posts about the same seller}{DATA}{90\%}
+    \entry{013}{List verified sellers and places}{DATA}{150}
+    \entry{014}{Answer a search}{API}{2 s}
+    \entry{015}{Load the 3D map on a phone}{3D MAP}{5 s}
+    \entry{016}{Link to posts, store no usernames}{PRIVACY}{All}
+    \entry{017}{Test and review every code change}{PROCESS}{All}
+  \end{tabular}
+\end{minipage}
+
+\vfill
+\lab{HOW IT WORKS: FIVE COMPONENTS, ONE LED BY EACH MEMBER}\\[7pt]
+\includegraphics[width=\linewidth]{figures/system.pdf}
+
+\vfill
+\lab{HOW SUGGESTIONS ARE RANKED}\\[-3pt]
+\rule{\linewidth}{0.4pt}\\[5pt]
+{\rowtext
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.68cm}>{\raggedright\arraybackslash}p{4.68cm}>{\raggedright\arraybackslash}p{4.68cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+  \textbf{Hottest} & \textbf{Popular} & \textbf{Most talked about} & \textbf{For you} \\[2pt]
+  \leavevmode\color{soft}Fastest rise in posts\newline over 7 days & \leavevmode\color{soft}Best ratings and most saves\newline over 90 days & \leavevmode\color{soft}Most separate posts\newline over 30 days & \leavevmode\color{soft}Closest to your tastes, budget\newline and building \\
+\end{tabular}}
+
+\vfill
+\begin{center}
+  {\fontsize{15}{17}\selectfont\bfseries\textls[-15]{ONE 3D MAP FOR WHERE TO EAT,\\ PLAY AND RELAX NEARBY}}
+\end{center}
+\vspace{0.35cm}
+\makebox[\linewidth]{\lab{PROJECT REPOSITORY}\hfill\href{https://github.com/PhuongAnh2212/COMP5320FAL26-Advanced-Software-Engineering}{\lab{github.com/PhuongAnh2212/COMP5320FAL26-Advanced-Software-Engineering}}}
+
+
+\end{document}
